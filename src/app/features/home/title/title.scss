@@ -194,12 +194,20 @@
 /* Gorrito de Santa sobre la esquina de cada polaroid (solo en temporada, ver esNavidad). */
 .gorro-navidad {
   position: absolute;
-  top: -1.9rem;
-  left: -1.1rem;
-  width: 44%;
-  max-width: 7.5rem;
-  transform: rotate(-18deg);
-  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25));
+  top: -1.15rem;
+  left: -1.35rem;
+  width: 38%;
+  max-width: 6.5rem;
+  transform: rotate(-28deg);
+  transform-origin: 30% 80%;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
   pointer-events: none;
   z-index: 2;
+}
+
+@media (max-width: 640px) {
+  .gorro-navidad {
+    top: -0.8rem;
+    left: -0.9rem;
+  }
 }
