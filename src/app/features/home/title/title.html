@@ -26,6 +26,15 @@
             </div>
           </div>
           <div class="active-pin" [class.pin-visible]="isHighlighted(index)"></div>
+          @if (navidad) {
+            <!-- Gorrito de temporada (1 dic – 6 ene). -->
+            <svg class="gorro-navidad" viewBox="0 0 120 100" aria-hidden="true">
+              <path d="M14 74 C30 36 58 12 92 16 C104 18 110 30 104 44 C98 36 88 34 80 40 C70 50 68 62 70 74 Z" fill="#d62839" />
+              <path d="M30 60 C44 40 64 26 86 24" stroke="#a61d2c" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55" />
+              <rect x="6" y="66" width="74" height="20" rx="10" fill="#fdfdfd" />
+              <circle cx="106" cy="46" r="11" fill="#fdfdfd" />
+            </svg>
+          }
         </a>
       }
     </div>

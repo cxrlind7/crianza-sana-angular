@@ -14,6 +14,12 @@ interface TeamMember {
 
 const ROTATIONS = [3, -2, 4, -3, 2, -4, 3, -2];
 
+/** Temporada navideña: del 1 de diciembre al 6 de enero (Día de Reyes). */
+export function esNavidad(hoy = new Date()): boolean {
+  const mes = hoy.getMonth();
+  return mes === 11 || (mes === 0 && hoy.getDate() <= 6);
+}
+
 /**
  * Cuántas tarjetas por fila para que las filas queden parejas: se usan las filas mínimas
  * con ese máximo y se reparten. 5 con máximo 5 → una fila; 6 → 3 + 3; 7 → 4 + 3; 9 → 5 + 4.
@@ -48,6 +54,7 @@ export class Title implements OnDestroy {
     return { lg: columnasParejas(n, 5), md: columnasParejas(n, 3), sm: columnasParejas(n, 3) };
   });
 
+  readonly navidad = esNavidad();
   readonly activeIndex = signal(0);
   readonly hoveredIndex = signal<number | null>(null);
 
