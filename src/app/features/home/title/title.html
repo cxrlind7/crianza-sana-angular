@@ -28,11 +28,31 @@
           <div class="active-pin" [class.pin-visible]="isHighlighted(index)"></div>
           @if (navidad) {
             <!-- Gorrito de temporada (1 dic – 6 ene). -->
-            <svg class="gorro-navidad" viewBox="0 0 120 100" aria-hidden="true">
-              <path d="M14 74 C30 36 58 12 92 16 C104 18 110 30 104 44 C98 36 88 34 80 40 C70 50 68 62 70 74 Z" fill="#d62839" />
-              <path d="M30 60 C44 40 64 26 86 24" stroke="#a61d2c" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55" />
-              <rect x="6" y="66" width="74" height="20" rx="10" fill="#fdfdfd" />
-              <circle cx="106" cy="46" r="11" fill="#fdfdfd" />
+            <svg class="gorro-navidad" viewBox="0 0 150 118" aria-hidden="true">
+              <defs>
+                <linearGradient [attr.id]="'gorro-rojo-' + index" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ef4b5a" />
+                  <stop offset="0.55" stop-color="#d1233a" />
+                  <stop offset="1" stop-color="#97142a" />
+                </linearGradient>
+                <linearGradient [attr.id]="'gorro-piel-' + index" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffffff" />
+                  <stop offset="1" stop-color="#dfe6ee" />
+                </linearGradient>
+              </defs>
+              <!-- cuerpo con la punta caída hacia la derecha -->
+              <path
+                d="M20 88 C22 58 44 28 78 19 C102 13 124 22 133 46 C137 57 137 70 133 82 C128 68 117 60 106 63 C98 67 98 78 104 88 Z"
+                [attr.fill]="'url(#gorro-rojo-' + index + ')'"
+              />
+              <path d="M44 80 C50 58 66 38 90 28" stroke="#ffffff" stroke-opacity=".25" stroke-width="5" fill="none" stroke-linecap="round" />
+              <path d="M106 63 C116 60 126 66 132 78" stroke="#6e0c1c" stroke-opacity=".4" stroke-width="3" fill="none" stroke-linecap="round" />
+              <!-- borde de peluche -->
+              <rect x="8" y="80" width="108" height="27" rx="13.5" [attr.fill]="'url(#gorro-piel-' + index + ')'" />
+              <path d="M18 99 Q30 95 42 99 T66 99 T90 99 T108 98" stroke="#c9d3de" stroke-width="2" fill="none" stroke-linecap="round" />
+              <!-- pompón -->
+              <circle cx="133" cy="88" r="12" [attr.fill]="'url(#gorro-piel-' + index + ')'" />
+              <circle cx="129" cy="84" r="4" fill="#ffffff" />
             </svg>
           }
         </a>
